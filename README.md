@@ -1,31 +1,138 @@
-# React & Tailwind CSS Starter Pack
+# EduWave — Ed-Tech Platform
 
-This is a starter pack for creating React projects with Tailwind CSS configured. It uses React version **18.2** and Tailwind CSS version **3.2**.
+A full-stack MERN ed-tech web application where students can browse, purchase, and watch courses, and instructors can create and manage their own course content.
 
-## Usage
+## Tech Stack
 
-This starter pack includes a basic setup for using **Tailwind CSS with React**. To start building your own components and styles, follow these steps:
+**Frontend**
+- React 18, React Router v6
+- Redux Toolkit
+- Tailwind CSS v3
+- Axios, React Hook Form, Swiper, Chart.js
 
-1. Clone the repository to your local machine.
-    ```sh
-    git clone https://github.com/thepranaygupta/react-tailwind-css-starter-pack.git
-    ```
+**Backend**
+- Node.js, Express 4
+- MongoDB (Mongoose)
+- JWT Authentication
+- Cloudinary (media uploads)
+- Razorpay (payments)
+- Nodemailer (transactional emails)
 
-1. Install the required packages.
-    ```sh
-    cd react-tailwind-css-starter-pack
-    npm install
-    ```
+## Features
 
-1. Start the development server.
-    ```sh
-    npm start
-    ```
-1. Open the project in your browser at [`http://localhost:3000`](http://localhost:3000) to view your project.
-1. Create your React components and add your styles using Tailwind classes. You can also create new CSS files and import them into your components.
+- **Students** — browse course catalog, add to cart, purchase via Razorpay, watch video lectures, track progress, submit reviews
+- **Instructors** — create/edit/publish courses with a 3-step builder (info → sections/subsections → publish), analytics dashboard
+- **Auth** — OTP email verification on signup, JWT sessions, forgot/reset password flow
+- **Media** — video and thumbnail uploads via Cloudinary
+- **Emails** — OTP, enrollment confirmation, payment success, password change via Nodemailer
 
-The project is set up to use `postcss-cli` to process your CSS files. You can add your own `tailwind.config.js` file to customize your Tailwind setup.
+## Project Structure
 
-## Contributing
+```
+Ed-Tech-Platform/
+├── src/               # React frontend
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   ├── slices/
+│   └── utils/
+└── server/            # Express backend
+    ├── controllers/
+    ├── models/
+    ├── routes/
+    ├── middleware/
+    ├── config/
+    ├── mail/
+    └── utils/
+```
 
-Contributions are welcome! If you have any suggestions or find any issues, please feel free to open an issue or a pull request.
+## Getting Started
+
+### Prerequisites
+- Node.js v18+
+- MongoDB Atlas account (or local MongoDB)
+- Cloudinary account
+- Razorpay test account
+
+### 1. Clone the repository
+
+```sh
+git clone https://github.com/ravindra-singh0507/Ed-Tech-Platform.git
+cd Ed-Tech-Platform
+```
+
+### 2. Set up environment variables
+
+Create a `.env` file in the root:
+
+```env
+REACT_APP_RAZORPAY_KEY=your_razorpay_key_id
+```
+
+Create a `.env` file inside `server/`:
+
+```env
+MAIL_HOST=smtp.gmail.com
+MAIL_USER=your_email@gmail.com
+MAIL_PASS=your_app_password
+
+JWT_SECRET=your_jwt_secret
+FOLDER_NAME=MyCloudStorage
+
+RAZORPAY_KEY=your_razorpay_key_id
+RAZORPAY_SECRET=your_razorpay_secret
+
+CLOUD_NAME=your_cloudinary_cloud_name
+API_KEY=your_cloudinary_api_key
+API_SECRET=your_cloudinary_api_secret
+
+MONGODB_URL=your_mongodb_connection_string
+PORT=4000
+```
+
+### 3. Install dependencies
+
+```sh
+# Install frontend dependencies
+npm install
+
+# Install backend dependencies
+cd server && npm install
+```
+
+### 4. Run the app
+
+```sh
+# From the root — runs both frontend and backend concurrently
+npm run dev
+```
+
+- Frontend: [http://localhost:3000](http://localhost:3000)
+- Backend: [http://localhost:4000](http://localhost:4000)
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start frontend + backend concurrently |
+| `npm start` | Start frontend only |
+| `npm run server` | Start backend only (nodemon) |
+| `npm run build` | Build frontend for production |
+
+## API Routes
+
+| Prefix | Description |
+|---|---|
+| `/api/v1/auth` | Signup, login, OTP, password reset |
+| `/api/v1/profile` | User profile, enrolled courses, instructor dashboard |
+| `/api/v1/course` | Course CRUD, sections, ratings, catalog |
+| `/api/v1/payment` | Razorpay capture, verify, success email |
+| `/api/v1/reach` | Contact form |
+
+## Deployment
+
+The backend is deployed on [Render](https://render.com) at `https://eduwave-ifbw.onrender.com`.
+
+---
+
+Made by Ravindra © 2023
