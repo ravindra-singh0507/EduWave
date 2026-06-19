@@ -66,6 +66,9 @@ exports.categoryPageDetails = async (req, res) => {
         .status(404)
         .json({ success: false, message: "Category not found" })
     }
+    // Filter out nulls left by Mongoose populate+match for non-matching (Draft) courses
+    selectedCategory.courses = selectedCategory.courses.filter(Boolean)
+
     // Handle the case when there are no courses
     if (selectedCategory.courses.length === 0) {
       console.log("No courses found for the selected category.")
@@ -91,6 +94,10 @@ exports.categoryPageDetails = async (req, res) => {
         match: { status: "Published" },
       })
       .exec()
+
+    if (differentCategory) {
+      differentCategory.courses = differentCategory.courses.filter(Boolean)
+    }
     }
    
     // Get top-selling courses across all categories
@@ -101,7 +108,7 @@ exports.categoryPageDetails = async (req, res) => {
       })
       .exec()
    
-    const allCourses = allCategories.flatMap((category) => category.courses)
+    const allCourses = allCategories.flatMap((category) => category.courses.filter(Boolean))
     console.log(allCourses);
     const mostSellingCourses = allCourses
       .sort((a, b) => b.sold - a.sold)
